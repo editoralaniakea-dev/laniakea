@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurso Literário Laniakea | Microcontos Fantásticos | Prêmio em dinheiro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #000000;
+            --secondary: #0a0a0a;
+            --accent: #ffd700;
+            --accent-gold: #d4af37;
+            --gold: #ffd700;
+            --gold-dark: #b8941f;
+            --silver: #c0c0c0;
+            --bronze: #cd7f32;
+            --text: #ffffff;
+            --text-secondary: #e6e6e6;
+            --error: #ff6b6b;
+            --success: #4caf50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .cosmic-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: #ffffff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+        }
+
+        .star.small {
+            width: 1px;
+            height: 1px;
+            box-shadow: 0 0 2px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        .star.medium {
+            width: 2px;
+            height: 2px;
+            box-shadow: 0 0 3px 2px rgba(255, 255, 255, 0.9);
+        }
+
+        .star.large {
+            width: 3px;
+            height: 3px;
+            box-shadow: 0 0 4px 2px rgba(255, 215, 0, 0.8);
+        }
+
+        .star.shooting {
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(45deg, transparent, #ffd700, transparent);
+            border-radius: 0;
+            animation: shooting 3s ease-in infinite;
+        }
+
+        header {
+            background: rgba(10, 10, 10, 0.9);
+            padding: 2.5rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 2px solid var(--accent-gold);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .laniakea-symbol {
+            width: 140px;
+            height: 140px;
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .galaxy-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, var(--accent-gold) 0%, var(--gold-dark) 100%);
+            border-radius: 50%;
+            box-shadow: 0 0 30px var(--accent-gold);
+            animation: pulse-gold 4s ease-in-out infinite;
+        }
+
+        .spiral-arm {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            border: 2px solid transparent;
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        .spiral-arm:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            animation-duration: 25s;
+            animation-direction: reverse;
+        }
+
+        .spiral-arm:nth-child(3) {
+            width: 120px;
+            height: 120px;
+            animation-duration: 30s;
+        }
+
+        .spiral-arm:nth-child(4) {
+            width: 140px;
+            height: 140px;
+            animation-duration: 35s;
+            animation-direction: reverse;
+        }
+
+        .star-cluster {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 6px var(--accent);
+        }
+
+        .logo-text {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            font-style: italic;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+        nav {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 16px;
+            border-radius: 25px;
+            border: 1px solid transparent;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-2px);
+            border-color: rgba(212, 175, 55, 0.3);
+            background: rgba(212, 175, 55, 0.1);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9));
+            padding: 100px 20px;
+            text-align: center;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            color: var(--text-secondary);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-gold), var(--gold));
+            color: var(--primary);
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.4);
+            border: 2px solid transparent;
+            font-size: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.6);
+            border-color: var(--accent-gold);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .section {
+            background: rgba(10, 10, 10, 0.85);
+            padding: 50px;
+            margin: 50px 0;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            backdrop-filter: blur(10px);
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-gold), var(--gold));
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        .section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        h2 {
+            font-size: 2.4rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: flex;
+            align-items: center;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        h2 i {
+            margin-right: 15px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        h3 {
+            font-size: 1.6rem;
+            margin: 2rem 0 1.2rem;
+            color: var(--accent-gold);
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+        }
+
+        h4 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 1rem;
+            color: var(--gold);
+        }
+
+        .rules-list, .timeline, .categories-list, .mentions-list {
+            list-style: none;
+            margin: 25px 0;
+        }
+
+        .rules-list li, .timeline li, .categories-list li, .mentions-list li {
+            margin: 18px 0;
+            padding-left: 40px;
+            position: relative;
+            color: var(--text-secondary);
+        }
+
+        .rules-list li:before, .timeline li:before, .categories-list li:before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 1.4rem;
+            text-shadow: 0 0 8px var(--accent-gold);
+        }
+
+        .mentions-list li:before {
+            content: '⭐';
+            position: absolute;
+            left: 0;
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .category-card {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.8), rgba(20, 20, 20, 0.9));
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.2);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .category-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--accent-gold);
+            text-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        .prizes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .prize-card {
+            background: linear-gradient(135deg, rgba(20, 20, 20, 0.9), rgba(10, 10, 10, 0.95));
+            padding: 35px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prize-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(212, 175, 55, 0.05) 50%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .prize-card:hover::before {
+            opacity: 1;
+        }
+
+        .prize-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .prize-card.gold {
+            border-color: var(--gold);
+        }
+
+        .prize-card.silver {
+            border-color: var(--silver);
+        }
+
+        .prize-card.bronze {
+            border-color: var(--bronze);
+        }
+
+        .prize-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .gold .prize-icon {
+            color: var(--gold);
+            text-shadow: 0 0 20px var(--gold);
+        }
+
+        .silver .prize-icon {
+            color: var(--silver);
+            text-shadow: 0 0 15px var(--silver);
+        }
+
+        .bronze .prize-icon {
+            color: var(--bronze);
+            text-shadow: 0 0 15px var(--bronze);
+        }
+
+        .email-instructions {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08), rgba(212, 175, 55, 0.03));
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .email-instructions::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="stars" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="rgba(212,175,55,0.1)"/><circle cx="50" cy="30" r="0.5" fill="rgba(212,175,55,0.1)"/><circle cx="80" cy="20" r="0.8" fill="rgba(212,175,55,0.1)"/><circle cx="30" cy="70" r="0.6" fill="rgba(212,175,55,0.1)"/><circle cx="70" cy="80" r="0.7" fill="rgba(212,175,55,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23stars)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .email-instructions h4 {
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-instructions ol {
+            margin-left: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .email-instructions li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .email-template {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(212, 175, 55, 0.05));
+            border-left: 4px solid var(--accent-gold);
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 0 12px 12px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="goldDust" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(212,175,55,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23goldDust)"/></svg>');
+            opacity: 0.2;
+        }
+
+        footer {
+            background: rgba(5, 5, 5, 0.95);
+            text-align: center;
+            padding: 4rem 0;
+            margin-top: 60px;
+            border-top: 2px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        }
+
+        .contact-info {
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links {
+            margin: 30px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .social-links a {
+            color: var(--text);
+            font-size: 1.6rem;
+            margin: 0 20px;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+            transform: translateY(-3px) scale(1.1);
+            text-shadow: 0 0 15px var(--accent-gold);
+        }
+
+        /* Animações */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes shooting {
+            0% {
+                transform: translateX(-100px) translateY(-100px) rotate(45deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            20% {
+                transform: translateX(200px) translateY(200px) rotate(45deg);
+                opacity: 0;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% { 
+                box-shadow: 0 0 30px var(--accent-gold);
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% { 
+                box-shadow: 0 0 50px var(--accent-gold), 0 0 70px rgba(212, 175, 55, 0.5);
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .mentions-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .mention-item {
+            background: rgba(30, 30, 30, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-gold);
+            transition: all 0.3s ease;
+        }
+
+        .mention-item:hover {
+            background: rgba(40, 40, 40, 0.9);
+            transform: translateX(5px);
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul li {
+                margin: 8px 0;
+            }
+            
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .section {
+                padding: 30px;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+
+            .logo-text {
+                font-size: 2.8rem;
+            }
+
+            .laniakea-symbol {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cosmic-background"></div>
+    <div class="stars" id="stars"></div>
+    
+    <header>
+        <div class="logo-container">
+            <div class="laniakea-symbol">
+                <div class="galaxy-core"></div>
+                <div class="spiral-arm"></div>
+                <div class="spiral-arm"></div>
+                <div class="spiral-arm"></div>
+                <div class="spiral-arm"></div>
+                <!-- Estrelas no aglomerado -->
+                <div class="star-cluster" style="top: 20%; left: 60%;"></div>
+                <div class="star-cluster" style="top: 40%; left: 80%;"></div>
+                <div class="star-cluster" style="top: 70%; left: 70%;"></div>
+                <div class="star-cluster" style="top: 60%; left: 30%;"></div>
+                <div class="star-cluster" style="top: 30%; left: 20%;"></div>
+            </div>
+            <div class="logo-text">LANIAKEA</div>
+            <div class="tagline">Onde a fantasia ganha vida em poucas palavras</div>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#sobre"><i class="fas fa-info-circle"></i> Sobre</a></li>
+            <li><a href="#categorias"><i class="fas fa-layer-group"></i> Categorias</a></li>
+            <li><a href="#como-inscrever"><i class="fas fa-envelope"></i> Como se Inscrever</a></li>
+            <li><a href="#premiacao"><i class="fas fa-trophy"></i> Premiação</a></li>
+            <li><a href="#cronograma"><i class="fas fa-calendar-alt"></i> Cronograma</a></li>
+            <li><a href="#contato"><i class="fas fa-envelope"></i> Contato</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Concurso Literário Laniakea</h1>
+                <p>1ª Edição - Microcontos Fantásticos</p>
+                <p>Desafie-se a criar universos de fantasia em poucas palavras. Uma jornada literária onde a imaginação não tem limites.</p>
+                <a href="#como-inscrever" class="cta-button pulse">Como se Inscrever</a>
+            </div>
+        </section>
+
+        <section id="sobre" class="section">
+            <h2><i class="fas fa-info-circle"></i> Sobre o Concurso</h2>
+            <p>O Concurso Literário Laniakea surge como um espaço inovador para estimular a criatividade e valorizar a literatura em sua forma mais concisa: o microconto. Nesta 1ª edição, a proposta é explorar a fantasia e a beleza da imaginação, desafiando autores a criarem universos inteiros em poucas palavras.</p>
+            
+            <h3>Tema</h3>
+            <p><strong>Microcontos Fantásticos</strong> - Narrativas que remetem à fantasia e à beleza da imaginação.</p>
+            
+            <h3>Regras de Inscrição</h3>
+            <ul class="rules-list">
+                <li>Um participante pode enviar mais de um microconto, porém deve efetivar outra inscrição com outro pagamento</li>
+                <li>Se um autor ficar em mais de uma posição, ele leva apenas o prêmio mais alto. Os demais prêmios passam para outros autores</li>
+                <li>Microcontos de até <strong>360 caracteres</strong> (incluindo espaços)</li>
+                <li>Obras inéditas e de autoria própria</li>
+                <li><strong>Taxa de inscrição: R$ 24,99</strong> por microconto</li>
+            </ul>
+            
+            <div class="highlight-box">
+                <p><strong>Inscrição gratuita</strong> para o primeiro e último inscrito!</p>
+            </div>
+        </section>
+
+        <section id="categorias" class="section">
+            <h2><i class="fas fa-layer-group"></i> Categorias</h2>
+            
+            <div class="categories-grid">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Categoria Geral</h3>
+                    <p>Aberta a todos os participantes adultos (acima de 18 anos).</p>
+                    <p><strong>Premiação:</strong> medalhas Ouro, Prata e Bronze + prêmio em dinheiro.</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3>Categoria Infantojuvenil</h3>
+                    <p>Aberta a autores com até 18 anos.</p>
+                    <p><strong>Premiação:</strong> medalhas Ouro, Prata e Bronze + prêmio em dinheiro.</p>
+                </div>
+                
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-universal-access"></i>
+                    </div>
+                    <h3>Categoria Inclusiva</h3>
+                    <p>Aberta a pessoas com TEA, deficiência física, sensorial, intelectual ou múltipla.</p>
+                    <p><strong>Premiação:</strong> medalhas Ouro, Prata e Bronze + prêmio em dinheiro.</p>
+                </div>
+            </div>
+            
+            <h3>Menções Honrosas</h3>
+            <p>Foco em capacidade literária e diversidade cultural. Todas as menções honrosas são adicionais às categorias principais.</p>
+            
+            <div class="mentions-container">
+                <div class="mention-item">Crianças de até 12 anos</div>
+                <div class="mention-item">Adolescentes de 13 a 18 anos</div>
+                <div class="mention-item">Autores acima de 60 anos</div>
+                <div class="mention-item">Autores indígenas</div>
+                <div class="mention-item">Autores de comunidades tradicionais</div>
+                <div class="mention-item">Autores com deficiência ou TEA</div>
+                <div class="mention-item">Novos talentos</div>
+                <div class="mention-item">Melhor inovação narrativa</div>
+                <div class="mention-item">Melhor retrato cultural/social</div>
+                <div class="mention-item">Melhor microconto de humor/sátira</div>
+                <div class="mention-item">Melhor microconto de fantasia/ficção científica</div>
+                <div class="mention-item">Melhor microconto dramático/reflexivo</div>
+                <div class="mention-item">Melhor linguagem poética</div>
+                <div class="mention-item">Melhor engajamento com questões ambientais</div>
+                <div class="mention-item">Melhor narrativa sobre amizade/família</div>
+                <div class="mention-item">Melhor narrativa sobre superação pessoal</div>
+                <div class="mention-item">Menção regional</div>
+                <div class="mention-item">Menção internacional</div>
+                <div class="mention-item">Menção à expressão criativa</div>
+                <div class="mention-item">Menção à construção narrativa</div>
+            </div>
+            
+            <div class="highlight-box">
+                <p><strong>Observação sobre participantes com neurodiversidade ou deficiência:</strong> Podem optar por concorrer em qualquer categoria que corresponda à sua faixa etária ou situação.</p>
+            </div>
+        </section>
+
+        <section id="como-inscrever" class="section">
+            <h2><i class="fas fa-envelope"></i> Como se Inscrever</h2>
+            
+            <div class="email-instructions">
+                <h4><i class="fas fa-info-circle"></i> Inscrição por E-mail</h4>
+                <p>A inscrição é feita diretamente por e-mail. Siga os passos abaixo:</p>
+                
+                <ol>
+                    <li><strong>Envie um e-mail</strong> para: <span style="color: var(--accent-gold); font-weight: bold;">editora.laniakea@gmail.com</span></li>
+                    <li><strong>Assunto do e-mail:</strong> "Inscrição - Concurso Laniakea - [Seu Nome]"</li>
+                    <li><strong>No corpo do e-mail, inclua:</strong>
+                        <ul style="margin-left: 20
